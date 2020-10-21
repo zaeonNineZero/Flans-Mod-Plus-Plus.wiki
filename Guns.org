@@ -39,3 +39,12 @@ Attachments:
 |AllowScopeAttachments|Boolean|If true, opens the scope attachment slot for adding attachments.|AllowScopeAttachmentsTrue|
 |AllowGripAttachments|Boolean|If true, opens the grip attachment slot for adding attachments.|AllowGripAttachmentsTrue|
 |AllowStockAttachments|Boolean|If true, opens the stock attachment slot for adding attachments.|AllowStockAttachmentsTrue|
+|NumGenericAttachmentSlots|Integer, from 0 to 8|How many generic attachment slots should be opened for the gun. 0 means not generic attachment slots.|NumGenericAttachmentSlots 1|
+|ScopeAttachmentOffset|Three Numbers|The x, y, and z offsets of scope attachments, allowing for quick fine-tuning of the location of attachments.|ScopeAttachmentOffset 0 0 0|
+|BarrelAttachmentOffset|Three Numbers|The x, y, and z offsets of barrel attachments, allowing for quick fine-tuning of the location of attachments.|BarrelAttachmentOffset0 0 0|
+|GripAttachmentOffset|Three Numbers|The x, y, and z offsets of grip attachments, allowing for quick fine-tuning of the location of attachments.|GripAttachmentOffset0 0 0|
+|StockAttachmentOffset|Three Numbers|The x, y, and z offsets of stock attachments, allowing for quick fine-tuning of the location of attachments.|StockAttachmentOffset0 0|
+
+Paintjobs:
+|Config Line|Type|Description|Example|
+|---+---+------+----|
