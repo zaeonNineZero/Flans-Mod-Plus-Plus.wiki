@@ -3,49 +3,61 @@ Guns are weapons that load and consume ammo to shoot damaging projectiles.  Flan
 Gun items can be added and configured using .txt files in the "guns" directory of your Flan's Mod content pack.  The file itself sets up the gun's ID name and description, compatible ammo, and firing behavior, as well as basic translation/rotation animations when firing.  The 3D model of the gun itself must be written as a .java file and compiled into a .class file; the gun's texture and icon must be square .png images.
 
 Naming and description:
-|Config Line|Type|Description|Syntax|
-|---+---+------+----|
-|Name|String|The unlocalized name that appears in gunboxes. Without it, gunboxes containing the item may crash when trying to display the name. You may include spaces in this section.|Name ItemName|
-|ShortName|String|The ingame ID name of the item.|ShortName ItemName|
-|Description|String|The description tag that appears on the item's tooltip. You may include spaces in this section, and use "_" to create line breaks.|Description ItemDescription|
+|Config Line|Description|Syntax|Default|
+|---+----+---+--|
+|Name|The unlocalized name that appears in gunboxes. Without it, gunboxes containing the item may crash when trying to display the name. You may include spaces in this section.|Name /itemName/|n/a (may cause crashes!)|
+|ShortName (required)|The ingame ID name of the item, which will appear ingame as flansmod:ItemName.|ShortName /itemIDName/|n/a|
+|Description|The description tag that appears on the item's tooltip. You may include spaces in this section, and use "_" to create line breaks.|Description /itemDescription/|(blank)|
 
 Visuals:
-|Config Line|Type|Description|Syntax|
-|---+---+------+----|
-|Icon|File Path|The path of the item's icon image, starting in assets/flansmod/textures/items. If the image is in a subfolder, you must designate the icon path as "Subfolder/Icon".|Icon image|
-|Model|Java Path|The path of the item's model class file, starting in com/flansmod/client/models. The model path must be written as "Pack.Gun".|Model package.model|
-|Texture|File Path|The path of the item's texture image, starting in assets/flansmod/skins. If the image is in a subfolder, you must designate the texture path as "Subfolder/Texture".|Texture image|
-|ModelScale|Number|The rescaling factor of the gun model. Useful for rescaling large, high-detail models down to a more usable size|ModelScale #|
+|Config Line|Description|Syntax|Default|
+|---+----+---+--|
+|Icon|The path of the item's icon image, starting in assets/flansmod/textures/items. If the image is in a subfolder, you must designate the icon path as "Subfolder/Icon".|Icon /image/|n/a|
+|Model|The path of the item's model class file, starting in com/flansmod/client/models. The model path must be written as "Pack.Gun".|Model package.model|n/a (displays item icon instead)|
+|Texture|The path of the item's texture image, starting in assets/flansmod/skins. If the image is in a subfolder, you must designate the texture path as "Subfolder/Texture".|Texture image|n/a)
+|ModelScale|The rescaling factor of the gun model. Useful for rescaling large, high-detail models down to a more usable size|ModelScale #|1.0|
 
 Model rendering offsets:
-|Config Line|Type|Description|Syntax|
-|---+---+------+----|
-|ScopedYOffset|Number|The Y-axis offset of the model in first-person view, when a scope attachment is equipped. Positive is upward, negative is downward. Note that this applies to model regardless of aiming or not|ScopedYOffset #|
-|UnscopedYOffset|Number|The Y-axis offset of the model, when there is no scope attachment equipped.|UnscopedYOffset #|
-|UnscopedRotation|Number|The rotation in degrees of the model when no scope is equipped. This is very useful for lining up the iron sights of a gun when just translating the model won't line them up with the crosshair.|UnscopedRotation #|
-|XOffset|Number|The X-axis offset of the model. Positive moves the model away from the camera, negative moves it closer.|XOffset #|
-|ZOffset|Number|The Z-axis offset of the model. Positive moves the model to the right, negative moves it to the left. Note that this offset may result in misaligned iron sights!|ZOffset #|
-|SightsYShiftUnscoped|Number|Unscoped Y-axis offset when aiming down the sights.|SightsYShiftUnscoped #|
-|SightsYShiftScoped|Number|Scoped Y-axis offset when aiming down the sights.|SightsYShiftScoped #|
-|SightsXShift|Number|X-axis offset when aiming down the sights.|SightsYShiftUnscoped #|
-|SightsXScopedOffset|Number|An additional X-axis offset applied to SightsXShift when a scope is attached.|SightsYShiftUnscoped #|
-|HipZShift|Number|Z-axis offset when NOT aiming down the sights. Allows you to move the gun's z-axis location when held without affecting the alignment of the sights.|HipZShift #|
+|Config Line|Description|Syntax|Default|
+|---+----+---+--|
+|ScopedYOffset|The Y-axis offset of the model in first-person view, when a scope attachment is equipped. Positive is upward, negative is downward. Note that this applies to model regardless of aiming or not|ScopedYOffset #|0.0|
+|UnscopedYOffset|The Y-axis offset of the model, when there is no scope attachment equipped.|UnscopedYOffset #|0.0|
+|UnscopedRotation|The rotation in degrees of the model when no scope is equipped. This is very useful for lining up the iron sights of a gun when just translating the model won't line them up with the crosshair.|UnscopedRotation #|0.0|
+|XOffset|The X-axis offset of the model. Positive moves the model away from the camera, negative moves it closer.|XOffset #|0.0|
+|ZOffset|The Z-axis offset of the model. Positive moves the model to the right, negative moves it to the left. Note that this offset may result in misaligned iron sights!|ZOffset #|0.0|
+|SightsYShiftUnscoped|Unscoped Y-axis offset when aiming down the sights.|SightsYShiftUnscoped #|0.0|
+|SightsYShiftScoped|Scoped Y-axis offset when aiming down the sights.|SightsYShiftScoped #|0.0|
+|SightsXShift|X-axis offset when aiming down the sights.|SightsYShiftUnscoped #|0.0|
+|SightsXScopedOffset|An additional X-axis offset applied to SightsXShift when a scope is attached.|SightsYShiftUnscoped #|0.0|
+|HipZShift|Z-axis offset when NOT aiming down the sights. Allows you to move the gun's z-axis location when held without affecting the alignment of the sights.|HipZShift #|0.0|
 
 Attachments:
-|Config Line|Type|Description|Syntax|
-|AllowAttachments|Item Shortname Series|The list of attachments this gun can support. You can add as many attachment shortnames as needed, but they must all be separated using spaces. Note that attachments may only be added if the gun has the slot for that particular attachment type.|AllowAttachments attach_Suppressor attach_ACOG etc|
-|AllowAllAttachments|Boolean|If true, overrides AllowAttachments to allow any attachment to be added to a gun. Useful for debugging, but often results in misaligned sight attachments if using sights from other content packs.|AllowAllAttachments False|
-|AllowBarrelAttachments|Boolean|If true, opens the barrel attachment slot for adding attachments.|AllowBarrelAttachments True/False|
-|AllowScopeAttachments|Boolean|If true, opens the scope attachment slot for adding attachments.|AllowScopeAttachments True/False|
-|AllowGripAttachments|Boolean|If true, opens the grip attachment slot for adding attachments.|AllowGripAttachments True/False|
-|AllowStockAttachments|Boolean|If true, opens the stock attachment slot for adding attachments.|AllowStockAttachments True/False|
-|NumGenericAttachmentSlots|Integer, from 0 to 8|How many generic attachment slots should be opened for the gun. 0 means not generic attachment slots.|NumGenericAttachmentSlots 1|
-|ScopeAttachmentOffset|Three Numbers|The x, y, and z offsets of scope attachments, allowing for quick fine-tuning of the location of attachments.|ScopeAttachmentOffset 0 0 0|
-|BarrelAttachmentOffset|Three Numbers|The x, y, and z offsets of barrel attachments, allowing for quick fine-tuning of the location of attachments.|BarrelAttachmentOffset0 0 0|
-|GripAttachmentOffset|Three Numbers|The x, y, and z offsets of grip attachments, allowing for quick fine-tuning of the location of attachments.|GripAttachmentOffset0 0 0|
-|StockAttachmentOffset|Three Numbers|The x, y, and z offsets of stock attachments, allowing for quick fine-tuning of the location of attachments.|StockAttachmentOffset0 0|
+|Config Line|Description|Syntax|Default|
+|---+----+---+--|
+|AllowAttachments|The list of attachments this gun can support. You can add as many attachment shortnames as needed, but they must all be separated using spaces. Note that attachments may only be added if the gun has the slot for that particular attachment type.|AllowAttachments attach_Suppressor attach_ACOG etc|(blank)|
+|AllowAllAttachments|If true, overrides AllowAttachments to allow any attachment to be added to a gun. Useful for debugging, but often results in misaligned sight attachments if using sights from other content packs.|AllowAllAttachments False|False|
+|AllowBarrelAttachments|If true, opens the barrel attachment slot for adding attachments.|AllowBarrelAttachments True/False|False|
+|AllowScopeAttachments|If true, opens the scope attachment slot for adding attachments.|AllowScopeAttachments True/False|False|
+|AllowGripAttachments|If true, opens the grip attachment slot for adding attachments.|AllowGripAttachments True/False|False|
+|AllowStockAttachments|If true, opens the stock attachment slot for adding attachments.|AllowStockAttachments True/False|False|
+|NumGenericAttachmentSlots|How many generic attachment slots should be opened for the gun. 0 means not generic attachment slots.|NumGenericAttachmentSlots #|0|
+|ScopeAttachmentOffset|The x, y, and z offsets of scope attachments, allowing for quick fine-tuning of the location of attachments.|ScopeAttachmentOffset # # #|0 0 0|
+|BarrelAttachmentOffset|The x, y, and z offsets of barrel attachments, allowing for quick fine-tuning of the location of attachments.|BarrelAttachmentOffset # # #|0 0 0|
+|GripAttachmentOffset|The x, y, and z offsets of grip attachments, allowing for quick fine-tuning of the location of attachments.|GripAttachmentOffset # # #|0 0 0|
+|StockAttachmentOffset|The x, y, and z offsets of stock attachments, allowing for quick fine-tuning of the location of attachments.|StockAttachmentOffset # # #|0 0 0|
 
 Paintjobs:
-|Config Line|Type|Description|Syntax|
-|---+---+------+----|
-|Paintjob|Series|Adds a new Paintjob to the gun, using|
+|Config Line|Description|Syntax|Default|
+|---+----+---+--|
+|Paintjob|Adds a new Paintjob to the gun; you may repeat this line for as up to 8 paintjobs. You must add the icon name and texture name of the file. You may optionally add dyes that are needed as well, in a sequence of "dyeColor numberOfDyes", with as many dyes as you wish. Dye colors include "black", "red", "green", "brown", "blue", "purple", "cyan", "silver", "gray", "pink", "lime", "yellow", "lightBlue", "magenta", "orange", "white".|Paintjob iconPath texturePath dyeColor #|n/a|
+|NamedPaintjob|Nearly identical to Paintjob, but with an additional input for a displayable name for the Paintjob. Use "_" to add spaces to the name.|NamedPaintjob iconPath texturePath paintjobName dyeColor #|n/a|
+|DefaultPaintjobName|The name of the gun's default Paintjob. Use "_" to add spaces to the name.|DefaultPaintjobName paintjobName|n/a|
+|ShowPaintjobName|Whether to show the name of the Paintjob in the description of the gun item. Unnamed Paintjobs will not be shown.|ShowPaintjobName True/False|True|
+
+Ammo and Reloading:
+|Config Line|Description|Syntax|Default|
+|---+----+---+--|
+|Ammo|Adds a bulletType or grenadeType item as valid ammo for the gun to shoot' you can add multiple ammo types by repeating this line. Note that loading grenades will cause the grenade to override Accuracy and BulletSpeed.|Ammo itemIDName|n/a|
+|ReloadTime|How long (in ticks) the gun will be unusable for when reloading. This must be an integer.|Reload Time #|n/a|
+|LoadIntoGun|How many ammo items the gun can load at once. This is useful for making revolvers and shotguns|LoadIntoGun #|1|
+|CanForceReload|Whether the reload key (R by default) can be used to force the gun to reload. If false, the gun may only be reloaded using right clicks.|CanForceReload True/False|True|
