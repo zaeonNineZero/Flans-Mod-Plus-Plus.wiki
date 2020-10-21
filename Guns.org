@@ -1,0 +1,13 @@
+Guns are weapons that load and consume ammo to shoot damaging projectiles.  Flan's Mod guns are highly configurable, and are usually 3D modeled items with animations for firing and reloading.
+
+Gun items can be added and configured using .txt files in the "guns" directory of your Flan's Mod content pack.  The file itself sets up the gun's ID name and description, compatible ammo, and firing behavior, as well as basic translation/rotation animations when firing.  The 3D model of the gun itself must be written as a .java file and compiled into a .class file; the gun's texture and icon must be square .png images.
+
+|Config Line|Type|Description|Example|
+|---+---+------+----|
+|Name|String|The unlocalized name that appears in gunboxes. Without it, gunboxes containing the item may crash when trying to display the name. You may include spaces in this section.|Name M4A1 Carbine|
+|ShortName|String|The ingame ID name of the item.|ShortName M4A1|
+|Description|String|The description tag that appears on the item's tooltip. You may include spaces in this section, and use "_" to create line breaks.|Description A versatile carbine version of the M16._Comes with non-intrusive flip-up sights.|
+|Icon|String|The path of the item's icon image, starting in assets/flansmod/textures/items. If the image is in a subfolder, you must designate the icon path as "Subfolder/Icon".|Icon gun_M4A1|
+|Model|String|The path of the item's model class file, starting in com/flansmod/client/models. The model path must be written as "Pack.Gun".|Model Zedweap.M4A1|
+|Texture|String|The path of the item's texture image, starting in assets/flansmod/skins. If the image is in a subfolder, you must designate the texture path as "Subfolder/Texture".|Texture Rifles/gun_M4A1|
+|ModelScale|Number|The rescaling factor of the gun model. Useful for rescaling large, high-detail models down to a more usable size|ModelScale 0.45|
