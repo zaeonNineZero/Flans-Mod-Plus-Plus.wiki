@@ -95,4 +95,11 @@ Projectile Characteristics:
 |NumBullets|How many projectiles are fired from the gun. Note that.|NumBullets #|1|
 |AllowNumBulletsByBulletType|If set the true, and the loaded bullet has the NumBullets line set, uses the bullet's NumBullets for determining projectile count per shot.|AllowNumBulletsByBulletType True/False|False|
 |BulletSpeed|How fast bullets fired from the gun travel.|BulletSpeed #|3.0|
-|AllowBulletSpeedByBulletType|If set the true, and the loaded bullet has the BulletSpeedline set, uses the bullet's BulletSpeed for determining bullet speed.|AllowBulletSpeedByBulletType True/False|False|
+|AllowBulletSpeedByBulletType|If set the true, and the loaded bullet has the BulletSpeed line set, uses the bullet's BulletSpeed for determining bullet speed.|AllowBulletSpeedByBulletType True/False|False|
+|Accuracy/Spread|How much spread the bullets have when fired from the gun.|Accuracy #|0.0|
+|SpreadMultiplierHip|Multiplier for how much more/less spread bullets have when firing without aiming. For best results, choose either this or SpreadMultiplierAiming; if using this one, set it to anything greater than 1.|SpreadMultiplierHip #|1.0|
+|SpreadMultiplierAiming|Multiplier for how much more/less spread bullets have when firing while aiming. For best results, choose either this or SpreadMultiplierHip; if using this one, set it to anything between 0 and 1.|SpreadMultiplierAiming #|1.0|
+|SpreadMultiplierSprinting|Multiplier for how much additional spread bullets have when firing while sprinting. CanShootWhileSprinting must be True for this to have any effect.|SpreadMultiplierHip #|1.0|
+|AllowSpreadByBullet|If set the true, and the loaded bullet has the Spread line set, uses the bullet's Spread for determining bullet spread.|AllowSpreadByBullet True|False|
+|IgnoreArmorProbability|The probability for bullets fired from this gun to bypass armor's damage reduction. Use IgnoreArmorDamageFactor to determine how much of armor's damage reduction gets ignored. Setting this to 0 will disable armor piercing, while setting this to 1 will make all shots bypass armor.|IgnoreArmorProbability #|0.0|
+|IgnoreArmorDamageFactor|How much of armor's damage reduction is ignored when a bullet is able to pierce armor. Setting this to 1 will result in the bullet bypassing all armor damage reduction; setting this to 0 will effectively disable armor piercing.|IgnoreArmorDamageFactor#|0.0|
