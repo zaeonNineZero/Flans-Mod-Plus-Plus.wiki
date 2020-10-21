@@ -113,3 +113,10 @@ Bullet Knockback:
 |ModifyKnockback|When true, this modifies bullet knockback to mostly eliminate the upward knockback from being hit, and allows KnockbackDampening to take effect.|ModifyKnockback True/False|True|
 |KnockbackDampening|Determines how much bullet knockback should be reduced; higher values result in less overall knockback. Setting this to 0 will leave horizontal knockback unchanged, but vertical knockback will still be eliminated. If set to lower than 0, horizontal knockback will /increase/.|KnockbackDampening #|2.0|
 |UseBulletKnockback|If this is set to true, any knockback variable set in the bullet's config file will be used in place of those set in the gun's file.|UseBulletKnockback True/False|False|
+
+Firing:
+|Config Line|Description|Syntax|Default|
+|---+----+---+--|
+|ShootDelay|The amount of ticks between shots. Setting this to 1 will result in one shot every tick, or 20 bullets per second; setting this to 20 will result in one shot every second.|ShootDelay #|4|
+|Mode|The mode of fire the gun.  Valid options include SemiAuto (One shot per click), FullAuto (Repeating shots when the mouse button is held), Burst (A set number of bullets fired in sequence per click), and Minigun (Gun must wind up before automatic shooting). You can add more than one fire mode to this line to add alternative fire modes, which can be switched to using the Gun Mode key.|Mode /primaryFireMode additionalFireMode(s)/|FullAuto|
+|NumBurstRounds|The number of rounds fired per burst. Only used if the gun's current fire mode is Burst mode|NumBurstRounds #|3|
