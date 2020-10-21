@@ -34,7 +34,7 @@ Model rendering offsets:
 Attachments:
 |Config Line|Description|Syntax|Default|
 |---+----+---+--|
-|AllowAttachments|The list of attachments this gun can support. You can add as many attachment shortnames as needed, but they must all be separated using spaces. Note that attachments may only be added if the gun has the slot for that particular attachment type.|AllowAttachments attach_Suppressor attach_ACOG etc|(blank)|
+|AllowAttachments|The list of attachments this gun can support. You can add as many attachment shortnames as needed, but they must all be separated using spaces. Note that attachments may only be added if the gun has the slot for that particular attachment type.|AllowAttachments /attach_Suppressor attach_ACOG etc/|(blank)|
 |AllowAllAttachments|If true, overrides AllowAttachments to allow any attachment to be added to a gun. Useful for debugging, but often results in misaligned sight attachments if using sights from other content packs.|AllowAllAttachments False|False|
 |AllowBarrelAttachments|If true, opens the barrel attachment slot for adding attachments.|AllowBarrelAttachments True/False|False|
 |AllowScopeAttachments|If true, opens the scope attachment slot for adding attachments.|AllowScopeAttachments True/False|False|
@@ -49,15 +49,26 @@ Attachments:
 Paintjobs:
 |Config Line|Description|Syntax|Default|
 |---+----+---+--|
-|Paintjob|Adds a new Paintjob to the gun; you may repeat this line for as up to 8 paintjobs. You must add the icon name and texture name of the file. You may optionally add dyes that are needed as well, in a sequence of "dyeColor numberOfDyes", with as many dyes as you wish. Dye colors include "black", "red", "green", "brown", "blue", "purple", "cyan", "silver", "gray", "pink", "lime", "yellow", "lightBlue", "magenta", "orange", "white".|Paintjob iconPath texturePath dyeColor #|n/a|
-|NamedPaintjob|Nearly identical to Paintjob, but with an additional input for a displayable name for the Paintjob. Use "_" to add spaces to the name.|NamedPaintjob iconPath texturePath paintjobName dyeColor #|n/a|
-|DefaultPaintjobName|The name of the gun's default Paintjob. Use "_" to add spaces to the name.|DefaultPaintjobName paintjobName|n/a|
+|Paintjob|Adds a new Paintjob to the gun; you may repeat this line for as up to 8 paintjobs. You must add the icon name and texture name of the file. You may optionally add dyes that are needed as well, in a sequence of "dyeColor numberOfDyes", with as many dyes as you wish. Dye colors include "black", "red", "green", "brown", "blue", "purple", "cyan", "silver", "gray", "pink", "lime", "yellow", "lightBlue", "magenta", "orange", "white".|Paintjob /iconPath texturePath dyeColor/ #|n/a|
+|NamedPaintjob|Nearly identical to Paintjob, but with an additional input for a displayable name for the Paintjob. Use "_" to add spaces to the name.|NamedPaintjob /iconPath texturePath paintjobName dyeColor/ #|n/a|
+|DefaultPaintjobName|The name of the gun's default Paintjob. Use "_" to add spaces to the name.|DefaultPaintjobName /paintjobName/|n/a|
 |ShowPaintjobName|Whether to show the name of the Paintjob in the description of the gun item. Unnamed Paintjobs will not be shown.|ShowPaintjobName True/False|True|
 
 Ammo and Reloading:
 |Config Line|Description|Syntax|Default|
 |---+----+---+--|
-|Ammo|Adds a bulletType or grenadeType item as valid ammo for the gun to shoot' you can add multiple ammo types by repeating this line. Note that loading grenades will cause the grenade to override Accuracy and BulletSpeed.|Ammo itemIDName|n/a|
-|ReloadTime|How long (in ticks) the gun will be unusable for when reloading. This must be an integer.|Reload Time #|n/a|
+|Ammo|Adds a bulletType or grenadeType item as valid ammo for the gun to shoot' you can add multiple ammo types by repeating this line. Note that loading grenades will cause the grenade to override Accuracy and BulletSpeed.|Ammo /itemIDName/|n/a|
+|ReloadTime|How long (in ticks) the gun will be unusable for when reloading. This must be an integer.|ReloadTime #|n/a|
+|ReloadDelay|How long (in ticks) the gun cannot be reloading using R once empity. This must be an integer.|ReloadDelay #|10|
 |LoadIntoGun|How many ammo items the gun can load at once. This is useful for making revolvers and shotguns|LoadIntoGun #|1|
 |CanForceReload|Whether the reload key (R by default) can be used to force the gun to reload. If false, the gun may only be reloaded using right clicks.|CanForceReload True/False|True|
+
+Camera Recoil:
+|Config Line|Description|Syntax|Default|
+|---+----+---+--|
+|Recoil|The amount of vertical camera recoil, in degrees, from giving the gun. Camera recoil settles quickly after shooting, but generally settles a b it quicker for low-recoil guns. For reference, pistols usually have 1-2 recoil, low caliber rifles usually have 3-5 recoil, and shotguns usually have 10+ recoil.|Recoil #|0|
+|RandomRecoilRange|The range of randomized vertical recoil to add on top of normal recoil. Higher values result in high variability, and higher average recoil.|RandomRecoilRange #|0|
+|RandomRecoilYawRange|The level of randomized  /horizontal/ camera recoil from firing the gun. This pushes the camera left and right briefly when firing, and settles down soon after.|RandomRecoilYawRange #|0|
+|DecreaseRecoil|How much vertical recoil is decreased when sneaking. By default this subtracts from the gun's base recoil, but can be set to act as a divider instead.|DecreaseRecoil #|0|
+|UseDecreaseRecoilDivider|Sets DecreaseRecoil to function as a divider, similar to DecreaseRecoilYaw.|UseDecreaseRecoilDivider True/False|False|
+|DecreaseRecoilYaw|How much horizontal recoil is decreased when sneaking. This is always a divider.|DecreaseRecoilYaw #|1|
