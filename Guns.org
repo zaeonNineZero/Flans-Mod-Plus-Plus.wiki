@@ -91,6 +91,8 @@ Animation Controls:
 Projectile Characteristics:
 |Config Line|Description|Syntax|Default|
 |---+----+---+--|
-|Damage|How much damage bullets fired from the gun should do. . This value gets multiplied by the damage value set in the bullet file.|Damage #|0.0|
-|NumBullets|How many projectiles are fired from the gun. If AllowNumBulletsByBulletType is true, this only applies if the bullet file doesn't have NumBullets set.|NumBullets #|1|
-|||
+|Damage|How much damage bullets fired from the gun should do. Decimal values work as well. This value gets multiplied by the damage value set in the bullet file.|Damage #|0.0|
+|NumBullets|How many projectiles are fired from the gun. Note that.|NumBullets #|1|
+|AllowNumBulletsByBulletType|If set the true, and the loaded bullet has the NumBullets line set, uses the bullet's NumBullets for determining projectile count per shot.|AllowNumBulletsByBulletType True/False|False|
+|BulletSpeed|How fast bullets fired from the gun travel.|BulletSpeed #|3.0|
+|AllowBulletSpeedByBulletType|If set the true, and the loaded bullet has the BulletSpeedline set, uses the bullet's BulletSpeed for determining bullet speed.|AllowBulletSpeedByBulletType True/False|False|
