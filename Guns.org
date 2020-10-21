@@ -2,12 +2,40 @@ Guns are weapons that load and consume ammo to shoot damaging projectiles.  Flan
 
 Gun items can be added and configured using .txt files in the "guns" directory of your Flan's Mod content pack.  The file itself sets up the gun's ID name and description, compatible ammo, and firing behavior, as well as basic translation/rotation animations when firing.  The 3D model of the gun itself must be written as a .java file and compiled into a .class file; the gun's texture and icon must be square .png images.
 
+Naming and description:
 |Config Line|Type|Description|Example|
 |---+---+------+----|
 |Name|String|The unlocalized name that appears in gunboxes. Without it, gunboxes containing the item may crash when trying to display the name. You may include spaces in this section.|Name M4A1 Carbine|
 |ShortName|String|The ingame ID name of the item.|ShortName M4A1|
 |Description|String|The description tag that appears on the item's tooltip. You may include spaces in this section, and use "_" to create line breaks.|Description A versatile carbine version of the M16._Comes with non-intrusive flip-up sights.|
+
+Visuals:
+|Config Line|Type|Description|Example|
+|---+---+------+----|
 |Icon|String|The path of the item's icon image, starting in assets/flansmod/textures/items. If the image is in a subfolder, you must designate the icon path as "Subfolder/Icon".|Icon gun_M4A1|
 |Model|String|The path of the item's model class file, starting in com/flansmod/client/models. The model path must be written as "Pack.Gun".|Model Zedweap.M4A1|
 |Texture|String|The path of the item's texture image, starting in assets/flansmod/skins. If the image is in a subfolder, you must designate the texture path as "Subfolder/Texture".|Texture Rifles/gun_M4A1|
 |ModelScale|Number|The rescaling factor of the gun model. Useful for rescaling large, high-detail models down to a more usable size|ModelScale 0.45|
+
+Model rendering offsets:
+|Config Line|Type|Description|Example|
+|---+---+------+----|
+|ScopedYOffset|Number|The Y-axis offset of the model in first-person view, when a scope attachment is equipped. Positive is upward, negative is downward. Note that this applies to model regardless of aiming or not|ScopedYOffset -0.2|
+|UnscopedYOffset|Number|The Y-axis offset of the model, when there is no scope attachment equipped.|UnscopedYOffset 0.2|
+|UnscopedRotation|Number|The rotation in degrees of the model when no scope is equipped. This is very useful for lining up the iron sights of a gun when just translating the model won't line them up with the crosshair.|UnscopedRotation 0.38|
+|XOffset|Number|The X-axis offset of the model. Positive moves the model away from the camera, negative moves it closer.|XOffset 1|
+|ZOffset|Number|The Z-axis offset of the model. Positive moves the model to the right, negative moves it to the left. Note that this offset may result in misaligned iron sights!|ZOffset 1|
+|SightsYShiftUnscoped|Number|Unscoped Y-axis offset when aiming down the sights.|SightsYShiftUnscoped -0.1|
+|SightsYShiftScoped|Number|Scoped Y-axis offset when aiming down the sights.|SightsYShiftScoped -0.4|
+|SightsXShift|Number|X-axis offset when aiming down the sights.|SightsYShiftUnscoped -0.25|
+|SightsXScopedOffset|Number|An additional X-axis offset applied to SightsXShift when a scope is attached.|SightsYShiftUnscoped -0.4|
+|HipZShift|Number|Z-axis offset when NOT aiming down the sights. Allows you to move the gun's z-axis location when held without affecting the alignment of the sights.|HipZShift 2.1|
+
+Attachments:
+|Config Line|Type|Description|Example|
+|AllowAttachments|Item Shortname Series|The list of attachments this gun can support. You can add as many attachment shortnames as needed, but they must all be separated using spaces. Note that attachments may only be added if the gun has the slot for that particular attachment type.|AllowAttachments attach_Suppressor attach_ACOG etc|
+|AllowAllAttachments|Boolean|If true, overrides AllowAttachments to allow any attachment to be added to a gun. Useful for debugging, but often results in misaligned sight attachments if using sights from other content packs.|AllowAllAttachments False|
+|AllowBarrelAttachments|Boolean|If true, opens the barrel attachment slot for adding attachments.|AllowBarrelAttachments True|
+|AllowScopeAttachments|Boolean|If true, opens the scope attachment slot for adding attachments.|AllowScopeAttachmentsTrue|
+|AllowGripAttachments|Boolean|If true, opens the grip attachment slot for adding attachments.|AllowGripAttachmentsTrue|
+|AllowStockAttachments|Boolean|If true, opens the stock attachment slot for adding attachments.|AllowStockAttachmentsTrue|
