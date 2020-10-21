@@ -41,10 +41,10 @@ Attachments:
 |AllowGripAttachments|If true, opens the grip attachment slot for adding attachments.|AllowGripAttachments True/False|False|
 |AllowStockAttachments|If true, opens the stock attachment slot for adding attachments.|AllowStockAttachments True/False|False|
 |NumGenericAttachmentSlots|How many generic attachment slots should be opened for the gun. 0 means not generic attachment slots.|NumGenericAttachmentSlots #|0|
-|ScopeAttachmentOffset|The x, y, and z offsets of scope attachments, allowing for quick fine-tuning of the location of attachments.|ScopeAttachmentOffset # # #|0 0 0|
-|BarrelAttachmentOffset|The x, y, and z offsets of barrel attachments, allowing for quick fine-tuning of the location of attachments.|BarrelAttachmentOffset # # #|0 0 0|
-|GripAttachmentOffset|The x, y, and z offsets of grip attachments, allowing for quick fine-tuning of the location of attachments.|GripAttachmentOffset # # #|0 0 0|
-|StockAttachmentOffset|The x, y, and z offsets of stock attachments, allowing for quick fine-tuning of the location of attachments.|StockAttachmentOffset # # #|0 0 0|
+|ScopeAttachmentOffset|The x, y, and z offsets of scope attachments, allowing for quick fine-tuning of the location of attachments.|ScopeAttachmentOffset # # #|0.0 0.0 0.0|
+|BarrelAttachmentOffset|The x, y, and z offsets of barrel attachments, allowing for quick fine-tuning of the location of attachments.|BarrelAttachmentOffset # # #|0.0 0.0 0.0|
+|GripAttachmentOffset|The x, y, and z offsets of grip attachments, allowing for quick fine-tuning of the location of attachments.|GripAttachmentOffset # # #|0.0 0.0 0.0|
+|StockAttachmentOffset|The x, y, and z offsets of stock attachments, allowing for quick fine-tuning of the location of attachments.|StockAttachmentOffset # # #|0.0 0.0 0.0|
 
 Paintjobs:
 |Config Line|Description|Syntax|Default|
@@ -59,16 +59,38 @@ Ammo and Reloading:
 |---+----+---+--|
 |Ammo|Adds a bulletType or grenadeType item as valid ammo for the gun to shoot' you can add multiple ammo types by repeating this line. Note that loading grenades will cause the grenade to override Accuracy and BulletSpeed.|Ammo /itemIDName/|n/a|
 |ReloadTime|How long (in ticks) the gun will be unusable for when reloading. This must be an integer.|ReloadTime #|n/a|
-|ReloadDelay|How long (in ticks) the gun cannot be reloading using R once empity. This must be an integer.|ReloadDelay #|10|
+|ReloadDelay|How long (in ticks) the gun cannot be reloaded using R once empty. This must be an integer.|ReloadDelay #|10|
 |LoadIntoGun|How many ammo items the gun can load at once. This is useful for making revolvers and shotguns|LoadIntoGun #|1|
 |CanForceReload|Whether the reload key (R by default) can be used to force the gun to reload. If false, the gun may only be reloaded using right clicks.|CanForceReload True/False|True|
 
 Camera Recoil:
 |Config Line|Description|Syntax|Default|
 |---+----+---+--|
-|Recoil|The amount of vertical camera recoil, in degrees, from giving the gun. Camera recoil settles quickly after shooting, but generally settles a b it quicker for low-recoil guns. For reference, pistols usually have 1-2 recoil, low caliber rifles usually have 3-5 recoil, and shotguns usually have 10+ recoil.|Recoil #|0|
-|RandomRecoilRange|The range of randomized vertical recoil to add on top of normal recoil. Higher values result in high variability, and higher average recoil.|RandomRecoilRange #|0|
-|RandomRecoilYawRange|The level of randomized  /horizontal/ camera recoil from firing the gun. This pushes the camera left and right briefly when firing, and settles down soon after.|RandomRecoilYawRange #|0|
-|DecreaseRecoil|How much vertical recoil is decreased when sneaking. By default this subtracts from the gun's base recoil, but can be set to act as a divider instead.|DecreaseRecoil #|0|
+|Recoil|The amount of vertical camera recoil, in degrees, from giving the gun. Camera recoil settles quickly after shooting, but generally settles a bit quicker for low-recoil guns. For reference, pistols usually have 1-2 recoil, low caliber rifles usually have 3-5 recoil, and shotguns usually have 10+ recoil.|Recoil #|0.0|
+|RandomRecoilRange|The range of randomized vertical recoil to add on top of normal recoil. Higher values result in high variability, and higher average recoil.|RandomRecoilRange #|0.0|
+|RandomRecoilYawRange|The level of randomized  /horizontal/ camera recoil from firing the gun. This pushes the camera left and right briefly when firing, and settles down soon after.|RandomRecoilYawRange #|0.0|
+|DecreaseRecoil|How much vertical recoil is decreased when sneaking. By default this subtracts from the gun's base recoil, but can be set to act as a divider instead.|DecreaseRecoil #|0.0|
 |UseDecreaseRecoilDivider|Sets DecreaseRecoil to function as a divider, similar to DecreaseRecoilYaw.|UseDecreaseRecoilDivider True/False|False|
-|DecreaseRecoilYaw|How much horizontal recoil is decreased when sneaking. This is always a divider.|DecreaseRecoilYaw #|1|
+|DecreaseRecoilYaw|How much horizontal recoil is decreased when sneaking. This is always a divider.|DecreaseRecoilYaw #|1.0|
+
+Animation Controls:
+|RecoilAnimXForce|How much backward kick the gun model has when firing. Alternatively, set this to negative to make the model lurch forward when firing.|RecoilAnimXForce #|0.5|
+|RecoilAnimYForce|The upward/downward kick factor in the gun's model recoil. Positive is upward, negative is downward. Pair with RecoilAnimRotation to move the model's rotation center forward or backward.|RecoilAnimYForce #|0.0|
+|RecoilAnimRotation|The angular kick factor in the gun's model recoil, in degrees. Positive will rotate the gun upward.|RecoilAnimRotation #|0.0|
+|PumpAnimXShift|How much the gun should move backward/forward when the pump animation is running.|PumpAnimXShift #|0.7|
+|PumpAnimYShift|How much the gun should move upward/downward when the pump animation is running.|PumpAnimZShift #|-0.5|
+|PumpAnimZShift|How much the gun should move right/left when the pump animation is running.|PumpAnimZShift #|0.0|
+|PumpAnimPitch|How much the gun should pitch upward/downward, in degrees, when the pump animation is running.|PumpAnimPitch #|4.0|
+|PumpAnimYaw|How much the gun should turn left/right, in degrees, when the pump animation is running.|PumpAnimPitch #|0.5|
+|PumpAnimTilt|How much the gun should tilt right/left, in degrees, when the pump animation is running.|PumpAnimPitch #|3.0|
+|BoltAnimTilt|How much the pump model of the gun should rotate. Useful for making rotating bolts, but needs BoltCenterOffset to use properly.|BoltAnimTilt #|0.0|
+|BoltRotateSpeed|How faster the pump model of the gun should rotate. Higher values mean that the pump reaches its maximum angle quicker.|BoltRotateSpeed #|1.0|
+|BoltCenterOffset|The Y-axis offset of the pump's rotation point. Use this to align the rotation point with the bolt model so that it rotates smoothly.|BoltCenterOffset#|0.0|
+|SprintAnimationType|The preset sprint animation that should be used when sprinting. One of "Raise","Lower","Pistol","Rifle","Holster","Heavy", or "None". If CanShootWhileSprinting is set to True, the sprint animation will be unused.|SprintAnimationType /animationType/|Simple|
+
+Projectile Characteristics:
+|Config Line|Description|Syntax|Default|
+|---+----+---+--|
+|Damage|How much damage bullets fired from the gun should do. . This value gets multiplied by the damage value set in the bullet file.|Damage #|0.0|
+|NumBullets|How many projectiles are fired from the gun. If AllowNumBulletsByBulletType is true, this only applies if the bullet file doesn't have NumBullets set.|NumBullets #|1|
+|||
