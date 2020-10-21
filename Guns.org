@@ -74,6 +74,8 @@ Camera Recoil:
 |DecreaseRecoilYaw|How much horizontal recoil is decreased when sneaking. This is always a divider.|DecreaseRecoilYaw #|1.0|
 
 Animation Controls:
+|Config Line|Description|Syntax|Default|
+|---+----+---+--|
 |RecoilAnimXForce|How much backward kick the gun model has when firing. Alternatively, set this to negative to make the model lurch forward when firing.|RecoilAnimXForce #|0.5|
 |RecoilAnimYForce|The upward/downward kick factor in the gun's model recoil. Positive is upward, negative is downward. Pair with RecoilAnimRotation to move the model's rotation center forward or backward.|RecoilAnimYForce #|0.0|
 |RecoilAnimRotation|The angular kick factor in the gun's model recoil, in degrees. Positive will rotate the gun upward.|RecoilAnimRotation #|0.0|
@@ -101,5 +103,13 @@ Projectile Characteristics:
 |SpreadMultiplierAiming|Multiplier for how much more/less spread bullets have when firing while aiming. For best results, choose either this or SpreadMultiplierHip; if using this one, set it to anything between 0 and 1.|SpreadMultiplierAiming #|1.0|
 |SpreadMultiplierSprinting|Multiplier for how much additional spread bullets have when firing while sprinting. CanShootWhileSprinting must be True for this to have any effect.|SpreadMultiplierHip #|1.0|
 |AllowSpreadByBullet|If set the true, and the loaded bullet has the Spread line set, uses the bullet's Spread for determining bullet spread.|AllowSpreadByBullet True|False|
-|IgnoreArmorProbability|The probability for bullets fired from this gun to bypass armor's damage reduction. Use IgnoreArmorDamageFactor to determine how much of armor's damage reduction gets ignored. Setting this to 0 will disable armor piercing, while setting this to 1 will make all shots bypass armor.|IgnoreArmorProbability #|0.0|
-|IgnoreArmorDamageFactor|How much of armor's damage reduction is ignored when a bullet is able to pierce armor. Setting this to 1 will result in the bullet bypassing all armor damage reduction; setting this to 0 will effectively disable armor piercing.|IgnoreArmorDamageFactor#|0.0|
+|IgnoreArmorProbability|The probability for bullets fired from this gun to bypass armor's damage reduction. Use IgnoreArmorDamageFactor to determine how much of armor's damage reduction gets ignored. Setting this to 0 will disable armor penetration, while setting this to 1 will make all shots bypass armor.|IgnoreArmorProbability #|0.0|
+|IgnoreArmorDamageFactor|How much of armor's damage reduction is ignored when a bullet is able to pierce armor. Setting this to 1 will result in the bullet bypassing all armor damage reduction; setting this to 0 will effectively disable armor penetration.|IgnoreArmorDamageFactor#|0.0|
+
+Bullet Knockback:
+|Config Line|Description|Syntax|Default|
+|---+----+---+--|
+|DoKnockback|If set to false, bullets will do absolutely no knockback.|DoKnockback True/False|True|
+|ModifyKnockback|When true, this modifies bullet knockback to mostly eliminate the upward knockback from being hit, and allows KnockbackDampening to take effect.|ModifyKnockback True/False|True|
+|KnockbackDampening|Determines how much bullet knockback should be reduced; higher values result in less overall knockback. Setting this to 0 will leave horizontal knockback unchanged, but vertical knockback will still be eliminated. If set to lower than 0, horizontal knockback will /increase/.|KnockbackDampening #|2.0|
+|UseBulletKnockback|If this is set to true, any knockback variable set in the bullet's config file will be used in place of those set in the gun's file.|UseBulletKnockback True/False|False|
