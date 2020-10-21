@@ -13,7 +13,7 @@ Use [R] or [R-Mouse] to load your gun.  Use [L-Mouse] to toggle aiming down the 
 
 Most guns will either fire a single shot at a time or automatically shoot as long as [R-Mouse] is held.  Some guns may fire in bursts, with a set number of shots per click.  Some guns may have multiple available fire modes.  Press [V] to switch between fire modes.
 
-The action of firing a gun causes recoil, which kicks your view camera up slightly.  Recoil settles after a short amount of time, but it builds up quickly with rapid-fire guns; you'll need to adjust your aim to compensate for recoil.  Sneaking will reduce the accumulation of recoil.
+The action of firing a gun causes recoil, which kicks your view camera upward and sometimes sideways.  The camera shifts from recoil settle after a short amount of time, but it builds up quickly with rapid-fire guns; you'll need to adjust your aim to compensate for recoil.  Sneaking will reduce the accumulation of recoil.
 
 When your gun is out of ammo, it cannot be used until it is reloaded.  Use [R] to reload your gun; alternatively, using [R-Mouse] while your gun is empty will automatically reload it.  There is a short delay after a gun is emptied where it cannot be reloaded using [R-Mouse], giving you time to switch to another gun and keep shooting during combat.
 
