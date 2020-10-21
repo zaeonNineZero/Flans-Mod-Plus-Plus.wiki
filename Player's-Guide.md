@@ -32,6 +32,9 @@ Typically, each type of attachment has a specific function, though not all attac
 * Stocks reduce recoil and can also increase accuracy.
 
 
+## Paintjobs
+
+Guns may have alternate color schemes called Paintjobs.  Paintjobs can be applied to a gun in the Gun Modification Table.  Place your Gun in the modification table, then click the Paintjob you wish to apply.  Most Paintjobs require dyes to apply, but some do not.
 
 
 ## Grenades
@@ -56,7 +59,7 @@ Some engines may be powered by Redstone Flux (RF), and are for all intents and p
 ### Using vehicles
 Crafted vehicles take the form of a carriable item.  They can be placed using [R-Mouse], and can be picked up again by using [L-Mouse] on the driver's seat.  To enter a vehicle's seat, use [R-Mouse] on it; press [Shift] to exit a vehicle seat.
 
-Controlling a vehicle is simple.  Use [W] to accelerate, and [S] to decelerate and reverse.  Use [A] and [D] to steer.  Use [Space] to apply the brakes and slow down quickly.  Vehicles will naturally slow down over time when [W] or [S] is not being held.  Enabling Cruise Control with the Mode Switch Key will hold the vehicle's throttle steady and reduce throttle sensitivity, allowing for continuous driving at precise speeds.
+Controlling a vehicle is simple.  Use [W] to accelerate, and [S] to decelerate and reverse.  Use [A] and [D] to steer.  Use [Space] to apply the brakes and slow down quickly.  Vehicles will naturally slow down over time when [W] or [S] is not being held.  Enabling Cruise Control with [J] will hold the vehicle's throttle steady and reduce throttle sensitivity, allowing for continuous driving at precise speeds.
 
 Individual vehicles have different performance stats, including top speed, acceleration, steering, and traction.  A vehicle's base top speed is influenced by its engine, while the other three stats are independent of engine type.  Acceleration determines how fast the vehicle can throttle up. 
  Steering determines how effectively the vehicle can steer.  Traction determines how much the vehicle slides when turning at high throttle values.
@@ -88,6 +91,16 @@ Planes are crafted in the same manner as vehicles, and also require engines.  So
 ### Flying Planes
 Planes have more complex control behavior than normal vehicles.  [W] and [S] control the throttle, raising or lowering it respectively.  Planes will not start moving until their throttle is above 25%, and usually must be throttled up to 40% before they can take off.  Different planes may have different take-off speeds required.
 
-By default, mouse-control is enabled for planes.  Move the mouse up and down to control pitch- with moving the mouse down pitching the plane upward, and vise-versa.  Moving the mouse left and right rolls the plane.  [A] and [D] can be used to steer the plane left and right.  [Space] and [Ctrl] can also be used to pitch the plane up and down, respectively.
+By default, mouse-control is enabled for planes; this can be disabled by pressing [C].  Move the mouse up and down to control pitch- with moving the mouse down pitching the plane upward, and vise-versa.  Moving the mouse left and right rolls the plane.  [A] and [D] can be used to steer the plane left and right.  [Space] and [Ctrl] can also be used to pitch the plane up and down, respectively.
 
-Once airborne, use the
+The landing gear can be toggled using [L] when airborne; you'll want to deploy the landing gear before landing to avoid damaging the plane.
+
+Planes can also have guns, be it fixed guns for the pilot or pivoting guns for passengers.  These guns function identically to guns on normal vehicles.
+
+### Helicopters
+Helicopters share some behavior with planes, and functionally are the same type of item and entity, but fly differently.  Throttling up to at least 20% percent will activate a gradual "pull" towards 50% throttle, which results in a stable hover.  Throttling up or down allows the copter to ascend or descend, respectively.
+
+Helicopters will also move forward, backward, left, or right depending on pitch and roll.  Pitching the nose down will move the copter forward while pitching the nose up will move is backward.  This can be tricky to figure out sometimes, but helicopters are fairly responsive, and will quickly slow to a steady hover if you level out the copter's pitch and roll.
+
+### VTOL Aircraft
+Some aircraft are VTOL-capable; they can switch between a helicopter-style hover mode and an airplane-style flight mode.  These aircraft are the most versatile in the game, as they can take off from confined spaces and quickly transition to flight mode for fast transportation.
