@@ -119,7 +119,7 @@ Firing:
 |Config Line|Description|Syntax|Default|
 |---+----+---+--|
 |ShootDelay|The amount of ticks between shots. Setting this to 1 will result in one shot every tick, or 20 bullets per second; setting this to 20 will result in one shot every second.|ShootDelay #|4|
-|Mode|The mode of fire the gun.  Valid options include SemiAuto (One shot per click), FullAuto (Repeating shots when the mouse button is held), Burst (A set number of bullets fired in sequence per click), and Minigun (Gun must wind up before automatic shooting). You can add more than one fire mode to this line to add alternative fire modes, which can be switched to using the Gun Mode key.|Mode /primaryFireMode additionalFireMode(s)/|FullAuto|
+|Mode|The mode of fire the gun.  Valid options include SemiAuto (One shot per click), FullAuto (Repeating shots when the mouse button is held), Burst (A set number of bullets fired in sequence per click), and Minigun (Gun must wind up before automatic shooting). You can add more than one fire mode to this line to add alternative fire modes, which can be switched to using the Gun Mode key.|Mode primaryFireMode additionalFireMode(s)|FullAuto|
 |NumBurstRounds|The number of rounds fired per burst. Only used if the gun's current fire mode is Burst mode|NumBurstRounds #|3|
 |MinigunStartSpeed|The rotation speed of a minigun's barrels that is required before a gun in Minigun mode can shoot. Note that this is NOT in ticks after first pressing the right mouse button- it is a nonlinear increase.|MinigunStartSpeed #|15|
 |DropItemOnShoot|An item to be dropped whenever the gun shoots. This occurs regardless of what bulletType is loaded into the gun.|DropItemOnShoot itemName|(none)|
