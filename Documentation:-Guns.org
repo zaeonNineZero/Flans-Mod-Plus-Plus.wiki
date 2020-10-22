@@ -89,7 +89,7 @@ Animation Controls:
 |BoltAnimTilt|How much the pump model of the gun should rotate. Useful for making rotating bolts, but needs BoltCenterOffset to use properly.|BoltAnimTilt #|0.0|
 |BoltRotateSpeed|How faster the pump model of the gun should rotate. Higher values mean that the pump reaches its maximum angle quicker.|BoltRotateSpeed #|1.0|
 |BoltCenterOffset|The Y-axis offset of the pump's rotation point. Use this to align the rotation point with the bolt model so that it rotates smoothly.|BoltCenterOffset#|0.0|
-|SprintAnimationType|The preset sprint animation that should be used when sprinting. One of "Raise","Lower","Pistol","Rifle","Holster","Heavy", or "None". If CanShootWhileSprinting is set to True, the sprint animation will be unused.|SprintAnimationType /animationType/|Simple|
+|SprintAnimationType|The preset sprint animation that should be used when sprinting. One of "Raise","Lower","Pistol","Rifle","Holster","Heavy", or "None". If CanShootWhileSprinting is set to True, the sprint animation will be unused.|SprintAnimationType animationType|Simple|
 
 Projectile Characteristics:
 |Config Line|Description|Syntax|Default|
@@ -124,6 +124,7 @@ Firing:
 |MinigunStartSpeed|The rotation speed of a minigun's barrels that is required before a gun in Minigun mode can shoot. Note that this is NOT in ticks after first pressing the right mouse button- it is a nonlinear increase.|MinigunStartSpeed #|15|
 |DropItemOnShoot|An item to be dropped whenever the gun shoots. This occurs regardless of what bulletType is loaded into the gun.|DropItemOnShoot itemName|(none)|
 |ConsumeGunOnUse|If true, the gun item will be consumed when it is fired. Useful for disposable rocket launchers, such as Panzerfausts|ConsumeGunOnUse True/False|False|
+|CanShootUnderwater|Whether the gun can be fired while underwater. (Currently broken)|CanShootUnderwater True/False|True|
 
 Sounds:
 |Config Line|Description|Syntax|Default|
