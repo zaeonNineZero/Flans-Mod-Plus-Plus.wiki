@@ -5,18 +5,18 @@ Gun items can be added and configured using .txt files in the "guns" directory o
 Naming and description:
 |Config Line|Description|Syntax|Default|
 |---+----+---+--|
-|Name|The unlocalized name that appears in gunboxes. Without it, gunboxes containing the item may crash when trying to display the name. You may include spaces in this section.|Name /itemName/|n/a (may cause crashes!)|
-|ShortName (required)|The ingame ID name of the item, which will appear ingame as flansmod:ItemName.|ShortName /itemIDName/|n/a|
-|Description|The description tag that appears on the item's tooltip. You may include spaces in this section, and use "_" to create line breaks.|Description /itemDescription/|(blank)|
+|Name|The unlocalized name that appears in gunboxes. Without it, gunboxes containing the item may crash when trying to display the name. You may include spaces in this section.|Name itemName|n/a (may cause crashes!)|
+|ShortName (required)|The ingame ID name of the item, which will appear ingame as flansmod:ItemName.|ShortName itemIDName|n/a|
+|Description|The description tag that appears on the item's tooltip. You may include spaces in this section, and use "_" to create line breaks.|Description itemDescription|(blank)|
 
 Visuals:
 |Config Line|Description|Syntax|Default|
 |---+----+---+--|
-|Icon|The path of the item's icon image, starting in assets/flansmod/textures/items. If the image is in a subfolder, you must designate the icon path as "Subfolder/Icon".|Icon /image/|n/a|
+|Icon|The path of the item's icon image, starting in assets/flansmod/textures/items. If the image is in a subfolder, you must designate the icon path as "Subfolder/Icon".|Icon image|n/a|
 |Model|The path of the item's model class file, starting in com/flansmod/client/models. The model path must be written as "Pack.Gun".|Model package.model|n/a (displays item icon instead)|
 |Texture|The path of the item's texture image, starting in assets/flansmod/skins. If the image is in a subfolder, you must designate the texture path as "Subfolder/Texture".|Texture image|n/a)
 |ModelScale|The rescaling factor of the gun model. Useful for rescaling large, high-detail models down to a more usable size|ModelScale #|1.0|
-|ItemUseAction|By default, held guns will force the player's model to use the bow-drawing animation for other players, or when in third-person mode. If this config line is set to "none", this behavior will be suppressed.|ItemUseAction /bow/none/|bow|
+|ItemUseAction|By default, held guns will force the player's model to use the bow-drawing animation for other players, or when in third-person mode. If this config line is set to "none", this behavior will be suppressed.|ItemUseAction bow/none|bow|
 
 Model rendering offsets:
 |Config Line|Description|Syntax|Default|
@@ -35,8 +35,8 @@ Model rendering offsets:
 Attachments:
 |Config Line|Description|Syntax|Default|
 |---+----+---+--|
-|AllowAttachments|The list of attachments this gun can support. You can add as many attachment shortnames as needed, but they must all be separated using spaces. Note that attachments may only be added if the gun has the slot for that particular attachment type.|AllowAttachments /attach_Suppressor attach_ACOG etc/|(blank)|
-|AllowAllAttachments|If true, overrides AllowAttachments to allow any attachment to be added to a gun. Useful for debugging, but often results in misaligned sight attachments if using sights from other content packs.|AllowAllAttachments False|False|
+|AllowAttachments|The list of attachments this gun can support. You can add as many attachment shortnames as needed, but they must all be separated using spaces. Note that attachments may only be added if the gun has the slot for that particular attachment type.|AllowAttachments attach_Suppressor attach_ACOG etc|(blank)|
+|AllowAllAttachments|If true, overrides AllowAttachments to allow any attachment to be added to a gun. Useful for debugging, but often results in misaligned sight attachments if using sights from other content packs.|AllowAllAttachments True/False|False|
 |AllowBarrelAttachments|If true, opens the barrel attachment slot for adding attachments.|AllowBarrelAttachments True/False|False|
 |AllowScopeAttachments|If true, opens the scope attachment slot for adding attachments.|AllowScopeAttachments True/False|False|
 |AllowGripAttachments|If true, opens the grip attachment slot for adding attachments.|AllowGripAttachments True/False|False|
@@ -50,15 +50,15 @@ Attachments:
 Paintjobs:
 |Config Line|Description|Syntax|Default|
 |---+----+---+--|
-|Paintjob|Adds a new Paintjob to the gun; you may repeat this line for as up to 8 paintjobs. You must add the icon name and texture name of the file. You may optionally add dyes that are needed as well, in a sequence of "dyeColor numberOfDyes", with as many dyes as you wish. Dye colors include "black", "red", "green", "brown", "blue", "purple", "cyan", "silver", "gray", "pink", "lime", "yellow", "lightBlue", "magenta", "orange", "white".|Paintjob /iconPath texturePath dyeColor/ #|n/a|
-|NamedPaintjob|Nearly identical to Paintjob, but with an additional input for a displayable name for the Paintjob. Use "_" to add spaces to the name.|NamedPaintjob /iconPath texturePath paintjobName dyeColor/ #|n/a|
-|DefaultPaintjobName|The name of the gun's default Paintjob. Use "_" to add spaces to the name.|DefaultPaintjobName /paintjobName/|n/a|
+|Paintjob|Adds a new Paintjob to the gun; you may repeat this line for as up to 8 paintjobs. You must add the icon name and texture name of the file. You may optionally add dyes that are needed as well, in a sequence of "dyeColor numberOfDyes", with as many dyes as you wish. Dye colors include "black", "red", "green", "brown", "blue", "purple", "cyan", "silver", "gray", "pink", "lime", "yellow", "lightBlue", "magenta", "orange", "white".|Paintjob iconPath texturePath dyeColor #|n/a|
+|NamedPaintjob|Nearly identical to Paintjob, but with an additional input for a displayable name for the Paintjob. Use "_" to add spaces to the name.|NamedPaintjob iconPath texturePath paintjobName dyeColor #|n/a|
+|DefaultPaintjobName|The name of the gun's default Paintjob. Use "_" to add spaces to the name.|DefaultPaintjobName paintjobName|n/a|
 |ShowPaintjobName|Whether to show the name of the Paintjob in the description of the gun item. Unnamed Paintjobs will not be shown.|ShowPaintjobName True/False|True|
 
 Ammo and Reloading:
 |Config Line|Description|Syntax|Default|
 |---+----+---+--|
-|Ammo|Adds a bulletType or grenadeType item as valid ammo for the gun to shoot' you can add multiple ammo types by repeating this line. Note that loading grenades will cause the grenade to override Accuracy and BulletSpeed.|Ammo /itemIDName/|n/a|
+|Ammo|Adds a bulletType or grenadeType item as valid ammo for the gun to shoot' you can add multiple ammo types by repeating this line. Note that loading grenades will cause the grenade to override Accuracy and BulletSpeed.|Ammo itemIDName|n/a|
 |ReloadTime|How long (in ticks) the gun will be unusable for when reloading. This must be an integer.|ReloadTime #|n/a|
 |ReloadDelay|How long (in ticks) the gun cannot be reloaded using R once empty. This must be an integer.|ReloadDelay #|10|
 |LoadIntoGun|How many ammo items the gun can load at once. This is useful for making revolvers and shotguns|LoadIntoGun #|1|
@@ -121,5 +121,53 @@ Firing:
 |ShootDelay|The amount of ticks between shots. Setting this to 1 will result in one shot every tick, or 20 bullets per second; setting this to 20 will result in one shot every second.|ShootDelay #|4|
 |Mode|The mode of fire the gun.  Valid options include SemiAuto (One shot per click), FullAuto (Repeating shots when the mouse button is held), Burst (A set number of bullets fired in sequence per click), and Minigun (Gun must wind up before automatic shooting). You can add more than one fire mode to this line to add alternative fire modes, which can be switched to using the Gun Mode key.|Mode /primaryFireMode additionalFireMode(s)/|FullAuto|
 |NumBurstRounds|The number of rounds fired per burst. Only used if the gun's current fire mode is Burst mode|NumBurstRounds #|3|
-|MinigunStartSpeed|The rotation speed of a minigun's barrels that is required before a gun in Minigun mode can shoot. Note that this is NOT in ticks after first spinning up- it is nonlinear.|MinigunStartSpeed #|15|
+|MinigunStartSpeed|The rotation speed of a minigun's barrels that is required before a gun in Minigun mode can shoot. Note that this is NOT in ticks after first pressing the right mouse button- it is a nonlinear increase.|MinigunStartSpeed #|15|
 |DropItemOnShoot|An item to be dropped whenever the gun shoots. This occurs regardless of what bulletType is loaded into the gun.|DropItemOnShoot itemName|(none)|
+|ConsumeGunOnUse|If true, the gun item will be consumed when it is fired. Useful for disposable rocket launchers, such as Panzerfausts|ConsumeGunOnUse True/False|False|
+
+Sounds:
+|Config Line|Description|Syntax|Default|
+|---+----+---+--|
+|ShootSound|The sound that plays when firing the gun.|ShootSound soundFile|n/a|
+|GunSoundRange|How far away the gunshot can be heard. This value is reduced when a weapon is suppressed/silenced.|GunSoundRange #|50|
+|CustomSilencedSound|Normally, when a weapon has a suppressor/silencer equipped, the base gunshot sound is sped up and has a shorter range. 
+However, if this is set to true, a custom suppressed gunfire sound can be assigned and used.|CustomSilencedSound soundFile|false|
+|ShootSoundSilenced|The firing sound to play when a suppressor/silencer is equipped, if CustomSilencedSound is true.|ShootSoundSilencedsoundFile|n/a|
+|DistortSound|Setting this to false will disable randomized gunfire sound pitch. Recommended for pump-action and bolt-action guns.|DistortSound True/False|True|
+|ReloadSound|The sound that plays when a gun starts reloading.|ReloadSound soundFile|n/a|
+|ReloadSoundRange|How far away a reloading gun can be heard.|GunSoundRange #|50|
+|IdleSound|A looping sound that ambiently plays when the gun is held.|IdleSound soundFile|n/a|
+|IdleSoundLength|How often the idle sound should repeat, in ticks.|IdleSoundLength #|n/a|
+|WarmupSound|A looping sound that plays when a minigun's barrels start spinning.|WarmupSound soundFile|n/a|
+|WarmupSoundLength|How often the warmup sound should repeat, in ticks.|WarmupSoundLength #|n/a|
+|SpinSound|A looping sound that plays when a minigun's barrels are actively spinning.|SpinSound soundFile|n/a|
+|SpinSoundLength|How often the warmup sound should repeat, in ticks.|WarmupSoundLength #|n/a|
+|CooldownSound|A non-looping sound that plays when a minigun is winding down.|CooldownSound soundFile|n/a|
+
+Sights:
+|Config Line|Description|Syntax|Default|
+|---+----+---+--|
+|Scope|The GUI overlay to use when the gun is aimed. Note that using an overlay will cause the model to disappear while scoped in. Scope attachments will override this setting, but it is useful for guns that have a scope by default.|Scope guiFile|n/a|
+|ZoomLevel|How much zoom should be applied when a GUI overlay is active. Mouse sensitivity will decrease while zoomed in to help with fine aiming. Note that this is a multiplier- do not set to 0!|ZoomLevel #|1.0|
+|FOVZoomLevel|How much FOV zoom should be applied when aiming. Unlike ZoomLevel, this won't hide the gun model while aiming, making it useful for iron sights or red dot/holographic sights. Mouse sensitivity will still decrease while aiming to help with fine aiming. These effects stack with ZoomLevel as well. Note: this variable is also a multiplier.|FOVZoomLevel #|1.5|
+
+Melee:
+|Config Line|Description|Syntax|Default|
+|---+----+---+--|
+|SecondaryFunction|This controls the secondary action of the gun. By default, it's set to "Zoom", but it can be set to "Melee" to force a vanilla Minecraft melee attack on left click.|SecondaryFunction function|Zoom|
+|MeleeDamage|How much damage melee attacks- both vanilla and custom melee- do to targets. Does not apply when aiming down sights. Note that this takes the form of an Attack Damage attribute, so setting this to 0 will still result in melee attacks doing 1 HP.|MeleeDamage|1|
+|SwingWeaponOnShoot|If SecondaryFunction is set to Melee, this option will force the gun to be swing when fired.|SwingWeaponOnShoot True/False|False|
+|UseCustomMelee|Enables custom melee swinging and hit detection if set to true.|UseCustomMelee True/False|False|
+|UseCustomMeleeWhenShoot|This option allows a gun with a custom melee animation to play its animation when shooting.|UseCustomMeleeWhenShoot True/False|False|
+|MeleeTime|The delay, in ticks, between custom melee attacks.|MeleeTime #|1|
+|MeleeDamagePoint|The point on the gun model that inflicts melee damage when hitting entities. This point will rotate and translate with the model.|MeleeDamagePoint # # #|n/a|
+|AddNode|Adds a node to the custom melee animation, with each node being an ingame tick. Node entries are formatted as: x, y, z, pitch, yaw, roll.|AddNode # # # # # #|n/a|
+
+Misc:
+|Config Line|Description|Syntax|Default|
+|---+----+---+--|
+|UsableByPlayers|Whether the gun can be used by players|UsableByPlayers True/False|True|
+|UsableByMechas|Whether the gun can be used by Mechas|UsableByMechas True/False|True|
+|MoveSpeedModifier|Modifies how fast the player can move.|MoveSpeedModifier #|1.0 (No change)|
+|KnockbackReduction|Adds a knockback resistance attribute to the gun. Note that this does not actually reduce incoming knockback, but instead adds a chance for knockback to be ignored.|KnockbackReduction #|0.0|
+|OneHanded|If set to true, the gun can be dual-wielded with other compatible guns.|OneHanded True/False|False|
